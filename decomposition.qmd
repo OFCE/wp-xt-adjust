@@ -1,0 +1,90 @@
+---
+title: "Une décomposition de la variation de la dette publique"
+format: 
+  typst: default
+author: Xavier Timbeau
+---
+
+## notation et équation de départ
+
+Si on note $d_t$ la dette publique en point de pib potentiel, $r$ le
+taux apparent et $g$ le taux de croissance potentiel, $s_p$ le solde
+public primaire on a:
+
+$$ 
+\begin{align}
+& d_t = \beta_{t-1} d_{t-1} - s_{p,t} \\
+& avec \text{ } \beta_{t} = \frac{1+r}{1+g} 
+\end{align}
+$$
+
+Pour $r=g$, $\beta=1$.
+
+## intégration
+
+Si on intègre sur plusieurs périodes (de 0 à $T$) cette équation on
+obtient (on pose $\prod_{i=j}^{k<j} \beta_{i}=1$) :
+
+$$
+\begin{align}
+& d_1 = \beta_0 d_0 - s_{p,1} \\
+& d_2 = \beta_1 d_1 - s_{p,2} = \beta_0 \times \beta_1 \times d_0 - \beta_1 \times s_{p,1} - s_{p,2} \\
+& d_3 = \beta_2 d_2 - s_{p,3} = \beta_0 \times \beta_1 \times \beta_2 \times d_0 -\beta_1 \times \beta_2 \times s_{p,1} - \beta_2 \times s_{p,2} - s_{p,3} \\
+& ... \\
+& d_T =  d_0 \times \prod_{i=0}^{T-1} \beta_i  - \sum_{i=1}^T \prod_{t=i}^{T-1} \beta_{t} \times s_{p, t}
+\end{align}
+$$
+
+L'évolution de la dette est donc l'effet de $\beta$ composé sur la
+période, plus l'effet de chaque solde primaire composé par le *même* $\beta$ c'est-à-dire le solde de la période composé par l'effet $r-g$.
+
+On peut déduire de cette équation l'évolution de la dette en point de
+PIB, en corrigeant de l'écart de production en 0 et en $T$.
+
+$$ 
+\bar{d} = D/Q = D/Q^* \times Q^* / Q = d /(1+og)
+$$
+$$
+\bar{d}_T = \frac{1}{1+og_T} \times \left( (1+og_0) \times \bar{d}_0 \times \prod_{i=0}^{T-1} \beta_i  - \sum_{i=1}^T \prod_{t=1}^{i-1}\beta_{t-1} s_{p, t} \right)
+$$
+
+## décomposition
+
+Le solde primaire $s_p$ peut être décomposé en conjoncturel
+($\theta og$) et structurel ($ss_p$), on peut ajouter au conjoncturel
+les ajustements stock flow de crise. Il vaudrait mieux dans ce cas
+regrouper les évolutions structurelles "de crise" $\theta og_c$,
+c'est-à-dire les impulsions associées à la gestion d'une crise, avec
+leur temporalité (+1 pour la mise en place du soutien, -1 lorsqu'il
+disparaît ou d'éteint) et les ajustements structurels "de crise"
+$ssc_p$. Resterait alors un structurel "tendanciel" $sss_p$ (les mesures
+de Macron de 2017 à 2026 qui ne sont pas en réponse aux crises) et un
+conjoncturel hors ce que le structurel a corrigé, qui correspond à
+l'observé (donc soit on ne fait rien face à la crise et ca va dans le
+conjoncturel, soit on fait quelque chose et ca va dans l'impulsion, ces
+deux peuvent être regroupés comme "crise"). On se passe alors de la
+discussion du multiplicateur (si on ne fait rien, l'$og$ n'est pas
+pertubé par les impulsions, si on fait quelque chose qui enlève
+complètement la variation de l'$og$, alors l'impulsion inclue le
+multiplicateur dans son calibrage).
+
+Si on écrit le solde structurel primaire en 3 parties :
+
+$$
+s_p = sss_p + \overbrace{ssc_p + \theta og}^{crise}
+$$
+
+La décomposition complète s'écrit alors :
+
+$$
+\begin{aligned}
+d_T - d_0 = & \underbrace {- d_0 \times ( 1 - \prod_{i=0}^{T-1} \beta_i )}_{\text{effet écart critique}}  \\
+& \underbrace{-\sum_{i=1}^T (\prod_{t=1}^{i-1} \beta_{t-1}) \times ssc_{p, i}}_{\text{structurel hors crise}} \\
+& \overbrace{
+  \underbrace{ - \sum_{i=1}^T (\prod_{t=1}^{i-1} \beta_{t-1}) \times ssc_{p, i} }_{\text{mesures de crise}} 
+  \underbrace{-\sum_{i=1}^T (\prod_{t=1}^{i-1}\beta_{t-1}) \times \theta \times og_i}_{\text{conjoncture}} 
+  }^{\text{effet crise\&conjoncture}}
+\end{aligned}
+$$ 
+Alternativement, l'écart critique peut être décomposé en un écart
+critique "normal" ou "naturel" et un écart critique de "crise". Lorsque les écarts critiques sont proches de 1 on peut approximer le produit des $\beta_i$ par une somme et prolonger la décomposition.
