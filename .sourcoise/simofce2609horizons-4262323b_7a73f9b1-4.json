@@ -1,0 +1,22 @@
+{
+  "timing": [426.8483],
+  "date": ["2026-12-02 16:20:39.381119"],
+  "size": [22332632],
+  "args": [],
+  "lapse": ["never"],
+  "src": ["simofce2609horizons.r"],
+  "src_hash": ["d6be94b0da961e5ef0032c40c1b82bb58dde6e6c"],
+  "arg_hash": ["4262323b"],
+  "track_hash": ["886c35900a58a26075ffbe4bceeb92d3f13bfcd3"],
+  "track": [
+    ["simulations init.r"]
+  ],
+  "wd": ["file"],
+  "qmd_file": [],
+  "src_in": ["project"],
+  "data_hash": ["35e96423d617b39638ee3fb3501795c9"],
+  "priority": [10],
+  "file_size": [5239415],
+  "data_date": ["2026-12-02 16:20:39.618497"],
+  "data_file": ["simofce2609horizons-4262323b_35e96423d617b39638ee3fb3501795c9.qs2"]
+}

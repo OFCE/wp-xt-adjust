@@ -1,0 +1,20 @@
+{
+  "timing": [50.8903],
+  "date": ["2026-12-02 16:11:59.580414"],
+  "size": [310168],
+  "args": [],
+  "lapse": ["never"],
+  "src": ["multiplicateurs.r"],
+  "src_hash": ["d44dd7962d61399685c1d04ad458a18c8d2006a0"],
+  "arg_hash": ["4262323b"],
+  "track_hash": [0],
+  "track": [],
+  "wd": ["file"],
+  "qmd_file": [],
+  "src_in": ["project"],
+  "data_hash": ["1d34effa46f36a263829038250357a2d"],
+  "priority": [10],
+  "file_size": [35023],
+  "data_date": ["2026-12-02 16:11:59.604434"],
+  "data_file": ["multiplicateurs-4262323b_1d34effa46f36a263829038250357a2d.qs2"]
+}

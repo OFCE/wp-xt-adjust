@@ -79,7 +79,7 @@ website:
     logo-alt: logo de l'IFE|OFCE
   site-path: 2026/13
 comments:
-  hypothesis: true
+  hypothesis: false
 
 lang: en
 quot-lang: en

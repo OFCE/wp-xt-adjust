@@ -1,0 +1,22 @@
+{
+  "timing": [287.3628],
+  "date": ["2026-12-02 16:40:10.671655"],
+  "size": [8143544],
+  "args": [],
+  "lapse": ["never"],
+  "src": ["simulations ajustement ofce2609.r"],
+  "src_hash": ["0813067b7cadf65548d1bb33e5e200c56cc25d80"],
+  "arg_hash": ["4262323b"],
+  "track_hash": ["886c35900a58a26075ffbe4bceeb92d3f13bfcd3"],
+  "track": [
+    ["simulations init.R"]
+  ],
+  "wd": ["file"],
+  "qmd_file": [],
+  "src_in": ["project"],
+  "data_hash": ["93af3d4693055614aa483506e6e54f4d"],
+  "priority": [10],
+  "file_size": [894107],
+  "data_date": ["2026-12-02 16:40:10.770003"],
+  "data_file": ["simulations ajustement ofce2609-4262323b_93af3d4693055614aa483506e6e54f4d.qs2"]
+}

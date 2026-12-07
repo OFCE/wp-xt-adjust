@@ -1,4 +1,4 @@
-name: FTP redirect WP (stable URL)
+name: SSH redirect WP (stable URL)
 
 on:
   workflow_dispatch:
@@ -8,40 +8,32 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write
+      contents: read
 
     steps:
+      # Sans FTP_REDIRECT_DIR, la page de redirection partirait à la racine du
+      # compte WP. Variable posée par ofceweb::setup_wp() / ofceweb::deploy_wp().
+      - name: Vérification de FTP_REDIRECT_DIR
+        env:
+          FTP_REDIRECT_DIR: ${{ vars.FTP_REDIRECT_DIR }}
+        run: |
+          if ! echo "$FTP_REDIRECT_DIR" | grep -Eq '^[0-9]{4}/[0-9]+/$'; then
+            echo "::error::FTP_REDIRECT_DIR='$FTP_REDIRECT_DIR' absent ou hors format {annee}/{wp}/. Lancer ofceweb::setup_wp()."
+            exit 1
+          fi
+
       - name: Checkout site-redirect branch
         uses: actions/checkout@v7
         with:
           ref: site-redirect
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Configure git identity
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: FTP deploy redirect
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+      - name: Publication par SSH de la redirection
+        uses: ofceweb/ssh-deploy@v1
         with:
-          server:   ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.WP_USER }}
-          password: ${{ secrets.WP_PASSWORD }}
-          port: 21
+          ssh-key: ${{ secrets.WP_SSH_KEY }}
           local-dir: ./
           server-dir: ${{ vars.FTP_REDIRECT_DIR }}
-          dangerous-clean-slate: false
           exclude: |
-            **/.git*
-            **/.git*/**
-
-      - name: Commit FTP state back to site-redirect
-        run: |
-          git add .ftp-deploy-sync-state.json
-          if git diff --staged --quiet; then
-            echo "No FTP state changes"
-          else
-            git commit -m "ftp redirect state ${{ github.run_id }}"
-            git push
-          fi
+            .git*

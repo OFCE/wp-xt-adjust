@@ -1,0 +1,22 @@
+{
+  "timing": [92.6054],
+  "date": ["2026-12-02 16:13:32.301833"],
+  "size": [8642888],
+  "args": [],
+  "lapse": ["never"],
+  "src": ["simofce2609decomposition.r"],
+  "src_hash": ["1579740f433dfac84199fb5215d5fe40c8f0bf4c"],
+  "arg_hash": ["4262323b"],
+  "track_hash": ["886c35900a58a26075ffbe4bceeb92d3f13bfcd3"],
+  "track": [
+    ["simulations init.r"]
+  ],
+  "wd": ["file"],
+  "qmd_file": [],
+  "src_in": ["project"],
+  "data_hash": ["e6d1ffa2ca68a1f22a7350f11cff0c7b"],
+  "priority": [10],
+  "file_size": [1327194],
+  "data_date": ["2026-12-02 16:13:32.45729"],
+  "data_file": ["simofce2609decomposition-4262323b_e6d1ffa2ca68a1f22a7350f11cff0c7b.qs2"]
+}

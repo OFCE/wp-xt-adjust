@@ -1,0 +1,22 @@
+{
+  "timing": [882.7693],
+  "date": ["2026-12-02 16:35:22.523081"],
+  "size": [40575176],
+  "args": [],
+  "lapse": ["never"],
+  "src": ["simofce2609taux.r"],
+  "src_hash": ["54737fcd1f62849159c64545f39cf7165a8c718a"],
+  "arg_hash": ["4262323b"],
+  "track_hash": ["886c35900a58a26075ffbe4bceeb92d3f13bfcd3"],
+  "track": [
+    ["simulations init.r"]
+  ],
+  "wd": ["file"],
+  "qmd_file": [],
+  "src_in": ["project"],
+  "data_hash": ["b08ec45f793b730e6828966e72de94ec"],
+  "priority": [10],
+  "file_size": [9025275],
+  "data_date": ["2026-12-02 16:35:23.140107"],
+  "data_file": ["simofce2609taux-4262323b_b08ec45f793b730e6828966e72de94ec.qs2"]
+}

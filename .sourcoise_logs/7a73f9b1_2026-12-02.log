@@ -1,0 +1,14 @@
+INFO [2026-12-02 16:10:59] Refreshing 6 source files
+INFO [2026-12-02 16:10:59] Initializing with init_fn()
+INFO [2026-12-02 16:10:59] sourcoising /Users/xt/github/wp-xt-adjust/dette_trim.r
+SUCCESS [2026-12-02 16:11:08] dette_trim.r (forced) in 8.61 sec. (55.1K)
+INFO [2026-12-02 16:11:08] sourcoising /Users/xt/github/wp-xt-adjust/multiplicateurs.r
+SUCCESS [2026-12-02 16:11:59] multiplicateurs.r (forced) in 50.89 sec. (303K)
+INFO [2026-12-02 16:11:59] sourcoising /Users/xt/github/wp-xt-adjust/simofce2609decomposition.r
+SUCCESS [2026-12-02 16:13:32] simofce2609decomposition.r (forced) in 92.61 sec. (8.24M)
+INFO [2026-12-02 16:13:32] sourcoising /Users/xt/github/wp-xt-adjust/simofce2609horizons.r
+SUCCESS [2026-12-02 16:20:39] simofce2609horizons.r (forced) in 426.85 sec. (21.3M)
+INFO [2026-12-02 16:20:39] sourcoising /Users/xt/github/wp-xt-adjust/simofce2609taux.r
+SUCCESS [2026-12-02 16:35:23] simofce2609taux.r (forced) in 882.77 sec. (38.7M)
+INFO [2026-12-02 16:35:23] sourcoising /Users/xt/github/wp-xt-adjust/simulations ajustement ofce2609.r
+SUCCESS [2026-12-02 16:40:10] simulations ajustement ofce2609.r (forced) in 287.36 sec. (7.77M)

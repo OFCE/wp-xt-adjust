@@ -1,0 +1,20 @@
+{
+  "timing": [8.607],
+  "date": ["2026-12-02 16:11:08.575309"],
+  "size": [56448],
+  "args": [],
+  "lapse": ["never"],
+  "src": ["dette_trim.r"],
+  "src_hash": ["2a5e69b166568a8a28adf56ee6bd06b5c2e11308"],
+  "arg_hash": ["4262323b"],
+  "track_hash": [0],
+  "track": [],
+  "wd": ["file"],
+  "qmd_file": [],
+  "src_in": ["project"],
+  "data_hash": ["c1c222a935cbcc3665fdc46355f12b13"],
+  "priority": [10],
+  "file_size": [24944],
+  "data_date": ["2026-12-02 16:11:08.640988"],
+  "data_file": ["dette_trim-4262323b_c1c222a935cbcc3665fdc46355f12b13.qs2"]
+}

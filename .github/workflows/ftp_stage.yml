@@ -1,4 +1,4 @@
-name: FTP stage WP from site-staging branch
+name: SSH stage WP from site-staging branch
 
 on:
   push:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write
+      contents: read
 
     env:
       STATICRYPT_PASSWORD: ${{ secrets.STATICRYPT_PASSWORD }}
@@ -21,11 +21,6 @@ jobs:
         with:
           ref: site-staging
           token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Configure git identity
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Chiffrement staticrypt (si STATICRYPT_PASSWORD défini)
         run: |
@@ -51,29 +46,15 @@ jobs:
         run: |
           echo "{\"count\": ${{ github.run_number }}, \"run_id\": \"${{ github.run_id }}\", \"updated\": \"$(date -u +%FT%TZ)\"}" > push-count.json
 
-      - name: FTP stage
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+      - name: Publication par SSH
+        uses: ofceweb/ssh-deploy@v1
         with:
-          server:   ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.STAGING_USER }}
-          password: ${{ secrets.STAGING_PASSWORD }}
-          port: 21
+          ssh-key: ${{ secrets.STAGING_SSH_KEY }}
           local-dir: ./
           server-dir: ${{ vars.FTP_STAGING_DIR }}
-          dangerous-clean-slate: false
           exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            CNAME
-            robots.txt
-
-      - name: Commit FTP state back to site-staging
-        run: |
-          git add .ftp-deploy-sync-state.json
-          if git diff --staged --quiet; then
-            echo "No FTP state changes"
-          else
-            git commit -m "ftp stage state ${{ github.run_id }}"
-            git push
-          fi
+            .git*
+            node_modules/
+            /CNAME
+            /robots.txt

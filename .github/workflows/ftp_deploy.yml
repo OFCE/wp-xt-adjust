@@ -1,4 +1,4 @@
-name: FTP deploy WP from site-deploy branch
+name: SSH deploy WP from site-deploy branch
 
 on:
   workflow_dispatch:
@@ -8,28 +8,54 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write
+      contents: read
 
     env:
       STATICRYPT_PASSWORD: ${{ secrets.STATICRYPT_PASSWORD }}
 
     steps:
+      # Un WP enregistré ne part jamais sans ses deux répertoires de
+      # publication. ofceweb/ssh-deploy refuse déjà un server-dir vide : ce
+      # contrôle vérifie en plus leur format et dit comment les reposer. Les
+      # deux variables sont posées par ofceweb::setup_wp() et
+      # ofceweb::deploy_wp().
+      - name: Vérification des variables FTP (WP enregistré)
+        env:
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+          FTP_REDIRECT_DIR: ${{ vars.FTP_REDIRECT_DIR }}
+        run: |
+          fail=0
+          for v in FTP_SERVER_DIR FTP_REDIRECT_DIR; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Variable GitHub $v absente ou vide."
+              fail=1
+            fi
+          done
+          if [ "$fail" = 0 ] && ! echo "$FTP_REDIRECT_DIR" | grep -Eq '^[0-9]{4}/[0-9]+/$'; then
+            echo "::error::FTP_REDIRECT_DIR='$FTP_REDIRECT_DIR' ne suit pas le format {annee}/{wp}/."
+            fail=1
+          fi
+          if [ "$fail" = 0 ] && [ "${FTP_SERVER_DIR#"$FTP_REDIRECT_DIR"}" = "$FTP_SERVER_DIR" ] && [ "$FTP_SERVER_DIR" != "$FTP_REDIRECT_DIR" ]; then
+            echo "::error::FTP_SERVER_DIR='$FTP_SERVER_DIR' n'est pas sous FTP_REDIRECT_DIR='$FTP_REDIRECT_DIR'."
+            fail=1
+          fi
+          if [ "$fail" != 0 ]; then
+            echo "::error::Déploiement annulé. Lancer ofceweb::setup_wp() puis ofceweb::deploy_wp()."
+            exit 1
+          fi
+          echo "FTP_SERVER_DIR=$FTP_SERVER_DIR, FTP_REDIRECT_DIR=$FTP_REDIRECT_DIR"
+
       - name: Checkout site-deploy branch
         uses: actions/checkout@v7
         with:
           ref: site-deploy
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Configure git identity
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
       - name: Vérification anti-collision (numéro de WP déjà publié par un autre dépôt)
         run: |
           if [ -z "${{ vars.FTP_SERVER_DIR }}" ]; then
-            echo "FTP_SERVER_DIR non défini — vérification ignorée."
-            exit 0
+            echo "::error::FTP_SERVER_DIR non défini — déploiement annulé."
+            exit 1
           fi
           TARGET_URL="https://www.ofce.fr/wp/${{ vars.FTP_SERVER_DIR }}manifest.json"
           REMOTE_JSON=$(curl -fsSL "$TARGET_URL" || true)
@@ -53,29 +79,15 @@ jobs:
           fi
           echo "Propriété confirmée pour ${{ github.repository }}."
 
-      - name: FTP deploy
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+      - name: Publication par SSH
+        uses: ofceweb/ssh-deploy@v1
         with:
-          server:   ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.WP_USER }}
-          password: ${{ secrets.WP_PASSWORD }}
-          port: 21
+          ssh-key: ${{ secrets.WP_SSH_KEY }}
           local-dir: ./
           server-dir: ${{ vars.FTP_SERVER_DIR }}
-          dangerous-clean-slate: false
           exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            CNAME
-            robots.txt
-
-      - name: Commit FTP state back to site-deploy
-        run: |
-          git add .ftp-deploy-sync-state.json
-          if git diff --staged --quiet; then
-            echo "No FTP state changes"
-          else
-            git commit -m "ftp state ${{ github.run_id }}"
-            git push
-          fi
+            .git*
+            node_modules/
+            /CNAME
+            /robots.txt
